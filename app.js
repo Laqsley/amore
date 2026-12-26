@@ -126,8 +126,9 @@
       targetH = Math.min(860, Math.max(680, Math.round(vh * 0.95)));
       targetW = Math.min(1380, Math.round(targetH * aspect));
     } else {
-      targetW = Math.min(540, Math.max(420, Math.round(vw * 1.15)));
-      targetH = Math.min(980, Math.round(targetW / aspect));
+      // Crisp, silky-smooth mobile portrait resolution (zero lag on phones)
+      targetW = Math.min(460, Math.max(368, Math.round(vw * 1.05)));
+      targetH = Math.min(920, Math.round(targetW / aspect));
     }
     return new window.LilyEngine(lilyCanvas, {
       width: targetW,
@@ -214,7 +215,7 @@
     sCtx.shadowBlur = 0;
   }
 
-  // Pointer parallax tracking
+  // Pointer & touch parallax tracking
   let targetPX = 0;
   let targetPY = 0;
   let smoothPX = 0;
@@ -224,6 +225,14 @@
     targetPX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetPY = (e.clientY / window.innerHeight - 0.5) * 2;
   });
+
+  lilyCanvas.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length > 0) {
+      const t = e.touches[0];
+      targetPX = (t.clientX / window.innerWidth - 0.5) * 2;
+      targetPY = (t.clientY / window.innerHeight - 0.5) * 2;
+    }
+  }, { passive: true });
 
   lilyCanvas.addEventListener("pointerdown", (e) => {
     spawnBurst(e.clientX, e.clientY);
@@ -550,6 +559,7 @@
 
   function animate(now) {
     requestAnimationFrame(animate);
+    if (document.hidden) return;
     const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
     lastFrameTime = now;
 
