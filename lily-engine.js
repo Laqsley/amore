@@ -1145,10 +1145,11 @@
 
       // Aspect-preserving full-screen framing so the entire bouquet (all petal tips & stems) fits cleanly
       const aspect = this.gridW / this.gridH;
-      this.centerX = 0.03;
-      this.centerY = -0.14;
-      const baseH = 2.12;
-      const minW = 1.24;
+      const isPortrait = aspect < 0.85;
+      this.centerX = isPortrait ? -0.015 : 0.03;
+      this.centerY = isPortrait ? -0.10 : -0.14;
+      const baseH = isPortrait ? 1.98 : 2.12;
+      const minW = isPortrait ? 1.18 : 1.24;
       if (baseH * aspect >= minW) {
         this.viewH = baseH;
         this.viewW = baseH * aspect;
