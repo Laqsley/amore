@@ -26,12 +26,16 @@ html,
 body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background-color: var(--bg);
   color: var(--text-main);
   font-family: var(--serif);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
+  -webkit-user-select: none;
   touch-action: manipulation;
 }
 
@@ -92,7 +96,7 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  padding: clamp(14px, 2.4vh, 26px) 16px 26px;
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(14px, 2.4vh, 26px)) 16px 26px;
   text-align: center;
   background: linear-gradient(to bottom, rgba(4, 2, 3, 0.86) 0%, rgba(4, 2, 3, 0.48) 62%, rgba(4, 2, 3, 0) 100%);
   pointer-events: none;
@@ -140,11 +144,11 @@ body {
 /* Bottom-Left Iconic Monospace HUD */
 .art-hud {
   position: fixed;
-  left: clamp(16px, 3.2vw, 34px);
-  bottom: clamp(18px, 3.2vh, 32px);
+  left: calc(env(safe-area-inset-left, 0px) + clamp(14px, 3.2vw, 34px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 3.2vh, 32px));
   font-family: var(--mono);
-  font-size: clamp(11px, 1.35vw, 13px);
-  line-height: 1.55;
+  font-size: clamp(10.5px, 1.35vw, 13px);
+  line-height: 1.5;
   z-index: 10;
   pointer-events: none;
   text-shadow: 0 2px 6px rgba(4, 2, 3, 0.95);
@@ -181,8 +185,8 @@ body {
 /* Bottom-Right Floating Controls */
 .floating-actions {
   position: fixed;
-  right: clamp(16px, 3.2vw, 34px);
-  bottom: clamp(18px, 3.2vh, 32px);
+  right: calc(env(safe-area-inset-right, 0px) + clamp(14px, 3.2vw, 34px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 3.2vh, 32px));
   display: flex;
   align-items: center;
   gap: 8px;
@@ -681,16 +685,61 @@ body {
   .form-row {
     grid-template-columns: 1fr;
   }
-  .floating-actions {
-    right: 14px;
-    bottom: 16px;
+  .headline {
+    font-size: clamp(23px, 6.8vw, 30px);
+  }
+  .subline {
+    font-size: 14.5px;
   }
   .art-hud {
-    left: 14px;
-    bottom: 16px;
+    left: calc(env(safe-area-inset-left, 0px) + 14px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+    font-size: 10.5px;
+    line-height: 1.45;
   }
-  .pill-btn {
-    padding: 9px 14px;
-    font-size: 11.5px;
+  .floating-actions {
+    left: calc(env(safe-area-inset-left, 0px) + 14px);
+    right: calc(env(safe-area-inset-right, 0px) + 14px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .primary-pill {
+    flex: 1;
+    min-height: 44px;
+    padding: 11px 16px;
+    font-size: 12.5px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .touch-hint {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 132px);
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  .letter-card,
+  .customizer-card {
+    max-height: 82dvh;
+    padding: 24px 20px 26px;
+    border-radius: 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-close {
+    width: 40px;
+    height: 40px;
+    top: 12px;
+    right: 12px;
+  }
+  .counter-grid {
+    gap: 6px;
+  }
+  .counter-box {
+    padding: 8px 2px;
+  }
+  .counter-box span {
+    font-size: 16px;
   }
 }
