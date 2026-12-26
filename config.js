@@ -37,11 +37,11 @@ window.LILY_CONFIG = {
   // Açılışta müzik otomatik başlasın mı? (Kullanıcı "Çiçeğini Aç"a basınca başlar)
   enableSoundByDefault: true,
 
-  // 1. Öncelik (En garantili yöntem): Klasöre "music.mp3" koyarsan doğrudan onu çalar!
+  // 1. Öncelik (Reklamsız ve en garantili): Klasöre "music.mp3" koyarsan doğrudan onu çalar!
   audioFile: "music.mp3",
 
-  // 2. Öncelik: Gömme izni açık bir YouTube linki
-  youtubeUrl: "https://www.youtube.com/watch?v=H0PFVhllJqA",
+  // YouTube gömmesi telefonda reklam gösterdiği için kapatıldı (reklamsız deneyim için boş bırak).
+  youtubeUrl: "",
   youtubeVolume: 65,
 };
 
