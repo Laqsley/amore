@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nida İçin — Parlayan Zambaklar</title>
+  <meta name="description" content="Sevgiline özel, karanlıkta parlayan 3D ASCII zambak buketi ve aşk mektubu." />
+  <meta name="theme-color" content="#040203" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Arka plan ambiyans ışığı -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Ana 3D ASCII Zambak Sahnesi -->
+  <main class="stage" id="stage">
+    <div class="canvas-frame" id="canvasFrame">
+      <canvas id="lilyCanvas" aria-label="Karanlıkta parlayan pembe zambak buketi"></canvas>
+      <!-- Etkileşimli tıklama kıvılcımları için katman -->
+      <canvas id="sparkleOverlay" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Üst Romantik Başlık -->
+    <header class="hero-header" id="heroHeader">
+      <p class="eyebrow" id="partnerEyebrow">Nida</p>
+      <h1 class="headline" id="headlineText">Her çiçeğin en güzeli sana</h1>
+      <p class="subline" id="sublineText">Karanlıkta bile parlayan tek ışığım</p>
+    </header>
+
+    <!-- Sol Alt Monospace HUD (Orijinal Python tasarımına sadık) -->
+    <aside class="art-hud" id="artHud" aria-live="polite">
+      <div class="hud-signature" id="hudSignature">senin için berilim ♥</div>
+      <div class="hud-meta">
+        <span>bloom&nbsp;&nbsp;<strong id="hudBloom">0%</strong></span>
+        <span class="hud-sep"></span>
+        <span>glow&nbsp;<strong id="hudGlow">100%</strong></span>
+      </div>
+      <div class="hud-meta">letters <strong id="hudLetters">0</strong></div>
+    </aside>
+
+    <!-- Sağ Alt Aksiyon Butonları -->
+    <nav class="floating-actions" aria-label="Sayfa kontrolleri">
+      <button class="pill-btn primary-pill" id="openLetterBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">♥</span>
+        <span>Mektubu Oku</span>
+      </button>
+      <button class="icon-btn" id="soundToggleBtn" type="button" title="Müzik kutusu sesi" aria-label="Sesi aç veya kapat">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" id="rebloomBtn" type="button" title="Zambakları yeniden aç" aria-label="Zambakları yeniden aç">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+      </button>
+      <button class="icon-btn customize-trigger" id="openCustomizerBtn" type="button" title="Kişiselleştir ve link oluştur" aria-label="Kişiselleştir">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- İpucu -->
+    <div class="touch-hint" id="touchHint">Dokun veya imleci hareket ettir ✦</div>
+  </main>
+
+  <!-- Açılış Perdesi (Hediye Açma Deneyimi) -->
+  <section class="intro-curtain" id="introCurtain" role="dialog" aria-modal="true" aria-label="Karşılama">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-content">
+      <div class="intro-ascii-bud" aria-hidden="true">
+        <span>   . : * : .   </span>
+        <span> . : + # + : . </span>
+        <span>   ' : * : '   </span>
+        <span>       |       </span>
+      </div>
+      <p class="intro-subtitle" id="introSubtitle">Sana küçük bir sürprizim var...</p>
+      <button class="intro-btn" id="startExperienceBtn" type="button">
+        <span id="introButtonText">Çiçeğini Aç</span>
+        <span class="intro-spark" aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Aşk Mektubu Modalı -->
+  <div class="modal-backdrop" id="letterModal" aria-hidden="true">
+    <article class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="modal-close" id="closeLetterBtn" type="button" aria-label="Kapat">✕</button>
+      <div class="letter-ornament" aria-hidden="true">✦ ♥ ✦</div>
+      <h2 class="letter-title" id="letterTitle">Canım Sevgilim,</h2>
+      <div class="letter-body" id="letterBody"></div>
+
+      <div class="together-counter" id="togetherCounter">
+        <div class="counter-label" id="counterLabel">Birlikte geçen her an</div>
+        <div class="counter-grid">
+          <div class="counter-box"><span id="cntDays">0</span><small>gün</small></div>
+          <div class="counter-box"><span id="cntHours">00</span><small>saat</small></div>
+          <div class="counter-box"><span id="cntMins">00</span><small>dakika</small></div>
+          <div class="counter-box"><span id="cntSecs">00</span><small>saniye</small></div>
+        </div>
+      </div>
+
+      <div class="letter-footer">
+        <span class="letter-signoff" id="letterSignoff">Seni çok seven,</span>
+        <span class="letter-sender" id="letterSender">Aşkın</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- Kişiselleştirme ve Özel Link Oluşturma Paneli -->
+  <div class="modal-backdrop" id="customizerModal" aria-hidden="true">
+    <div class="customizer-card" role="dialog" aria-modal="true" aria-labelledby="customizerTitle">
+      <button class="modal-close" id="closeCustomizerBtn" type="button" aria-label="Kapat">✕</button>
+      <h2 class="customizer-title" id="customizerTitle">Sevgiline Özel Düzenle</h2>
+      <p class="customizer-desc">Bilgileri değiştir, önizle ve sevgiline özel linki tek tıkla kopyala.</p>
+
+      <form id="customizerForm" class="customizer-form">
+        <div class="form-row">
+          <label>
+            <span>Sevgilinin Adı</span>
+            <input type="text" id="inputPartnerName" maxlength="40" placeholder="Örn: Zeynep" />
+          </label>
+          <label>
+            <span>Senin Adın</span>
+            <input type="text" id="inputSenderName" maxlength="40" placeholder="Örn: Mert" />
+          </label>
+        </div>
+
+        <label>
+          <span>Üst Başlık</span>
+          <input type="text" id="inputHeadline" maxlength="70" />
+        </label>
+
+        <label>
+          <span>Alt Söz</span>
+          <input type="text" id="inputSubline" maxlength="90" />
+        </label>
+
+        <div class="form-row">
+          <label>
+            <span>Sol Alt İmza</span>
+            <input type="text" id="inputSignature" maxlength="36" />
+          </label>
+          <label>
+            <span>Özel Tarihiniz (Opsiyonel)</span>
+            <input type="date" id="inputSpecialDate" />
+          </label>
+        </div>
+
+        <label>
+          <span>Mektup Başlığı</span>
+          <input type="text" id="inputLetterTitle" maxlength="60" />
+        </label>
+
+        <label>
+          <span>Mektubun (Her paragrafı yeni satıra yaz)</span>
+          <textarea id="inputLetterBody" rows="5"></textarea>
+        </label>
+
+        <div class="customizer-actions">
+          <button type="submit" class="pill-btn primary-pill">Önizle</button>
+          <button type="button" class="pill-btn secondary-pill" id="copyShareLinkBtn">Özel Linki Kopyala</button>
+        </div>
+        <p class="share-feedback" id="shareFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Arka plan YouTube ses oynatıcısı (görünmez, Referer uyumlu) -->
+  <div id="ytPlayerWrap" class="yt-hidden-host" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="lily-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
