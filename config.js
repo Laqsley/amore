@@ -37,8 +37,8 @@ window.LILY_CONFIG = {
   // Açılışta müzik otomatik başlasın mı? (Kullanıcı "Çiçeğini Aç"a basınca başlar)
   enableSoundByDefault: true,
 
-  // Kendi MP3 şarkını eklemek istersen dosyayı "music.mp3" adıyla klasöre koyup burayı "music.mp3" yap:
-  audioFile: "",
+  // Arka planda çalacak MP3 dosyası (reklamsız, mobilde ve masaüstünde tam uyumlu)
+  audioFile: "./music.mp3",
 
   // YouTube gömmesi telefonda reklam gösterdiği için kapatıldı (reklamsız deneyim için boş bırak).
   youtubeUrl: "",
